@@ -16,14 +16,18 @@ import com.google.android.material.appbar.MaterialToolbar;
 
 public class MainActivity extends AppCompatActivity {
 
+    private static final String KEY_LAST_ADDED = "last_added";
+
     private TextView textLast;
+    private String lastAddedText = "";
 
     private final ActivityResultLauncher<Intent> addProductLauncher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
                 if (result.getResultCode() == RESULT_OK && result.getData() != null) {
                     String name = result.getData().getStringExtra(AddProductActivity.EXTRA_NAME);
                     double price = result.getData().getDoubleExtra(AddProductActivity.EXTRA_PRICE, 0);
-                    textLast.setText(getString(R.string.last_added, name, price));
+                    lastAddedText = getString(R.string.last_added, name, price);
+                    textLast.setText(lastAddedText);
                 }
             });
 
@@ -37,8 +41,19 @@ public class MainActivity extends AppCompatActivity {
 
         textLast = findViewById(R.id.text_last);
 
+        if (savedInstanceState != null) {
+            lastAddedText = savedInstanceState.getString(KEY_LAST_ADDED, "");
+            textLast.setText(lastAddedText);
+        }
+
         findViewById(R.id.button_laptop).setOnClickListener(v -> openDetail("Laptop", 2999.0, true));
         findViewById(R.id.button_mouse).setOnClickListener(v -> openDetail("Mysz", 49.0, false));
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putString(KEY_LAST_ADDED, lastAddedText);
     }
 
     private void openDetail(String name, double price, boolean available) {
