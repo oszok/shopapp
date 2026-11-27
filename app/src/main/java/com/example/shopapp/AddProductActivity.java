@@ -3,7 +3,9 @@ package com.example.shopapp;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.EditText;
+import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.appbar.MaterialToolbar;
@@ -29,6 +31,21 @@ public class AddProductActivity extends AppCompatActivity {
 
         editName = findViewById(R.id.edit_name);
         editPrice = findViewById(R.id.edit_price);
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                boolean hasChanges = !editName.getText().toString().trim().isEmpty()
+                        || !editPrice.getText().toString().trim().isEmpty();
+
+                if (hasChanges) {
+                    Toast.makeText(AddProductActivity.this, R.string.unsaved_changes, Toast.LENGTH_SHORT).show();
+                } else {
+                    setEnabled(false);
+                    getOnBackPressedDispatcher().onBackPressed();
+                }
+            }
+        });
 
         findViewById(R.id.button_save).setOnClickListener(v -> {
             if (!validate()) {

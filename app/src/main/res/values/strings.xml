@@ -7,7 +7,7 @@
     <string name="action_add">Dodaj</string>
     <string name="action_about">O aplikacji</string>
     <string name="about_text">Sklep 4TP, wersja 0.1</string>
-    <string name="last_added">Ostatnio dodano: %1$s (%2$.2f zł)</string>
+    <string name="last_added">Ostatnio dodano: %1$s (\%2$.2f zł)</string>
     <string name="price_format">Cena: %.2f zł</string>
     <string name="available_yes">Dostępny</string>
     <string name="available_no">Niedostępny</string>
@@ -18,7 +18,8 @@
     <string name="button_share">Udostępnij</string>
     <string name="button_call">Zadzwoń do sklepu</string>
     <string name="share_via">Udostępnij przez</string>
-    <string name="share_text">Polecam: %1$s za %2$.2f zł</string>
+    <string name="share_text">Polecam: %1$s za \%2$.2f zł</string>
     <string name="error_required">Pole wymagane</string>
     <string name="no_app">Brak aplikacji do obsługi</string>
+    <string name="unsaved_changes">Masz niezapisane zmiany</string>
 </resources>
