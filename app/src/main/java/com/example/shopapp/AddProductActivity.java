@@ -14,6 +14,7 @@ public class AddProductActivity extends AppCompatActivity {
 
     public static final String EXTRA_NAME = "com.example.shopapp.ADD_NAME";
     public static final String EXTRA_PRICE = "com.example.shopapp.ADD_PRICE";
+    public static final String EXTRA_CATEGORY = "com.example.shopapp.ADD_CATEGORY";
 
     private EditText editName;
     private EditText editPrice;
@@ -54,6 +55,7 @@ public class AddProductActivity extends AppCompatActivity {
             Intent data = new Intent();
             data.putExtra(EXTRA_NAME, editName.getText().toString().trim());
             data.putExtra(EXTRA_PRICE, Double.parseDouble(editPrice.getText().toString().trim()));
+            data.putExtra(EXTRA_CATEGORY, "Inne");
             setResult(RESULT_OK, data);
             finish();
         });
